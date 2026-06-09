@@ -1,0 +1,105 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f4f4f4;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 90vw;
+    max-width: 360px;
+    aspect-ratio: 1;
+}
+.cell {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cell {
+    border: 2px solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(2rem, 10vw, 4rem);
+    background: white;
+    cursor: pointer;
+    user-select: none;
+}
+
+#status {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+#restart {
+    margin-top: 15px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: none;
+    background: #2196f3;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#restart:hover {
+    background: #1976d2;
+}
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    #status {
+        font-size: 1.1rem;
+    }
+
+    #restart {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+/* Default (Light Mode) */
+body {
+    background: #f4f4f4;
+    color: #000;
+}
+
+/* Dark Mode */
+body.dark {
+    background: #121212;
+    color: #fff;
+}
+
+body.dark .cell {
+    background: #1e1e1e;
+    border-color: #555;
+}
+
+body.dark #restart,
+body.dark #darkModeToggle {
+    background: #333;
+    color: #fff;
+}
+
+body.dark #restart:hover,
+body.dark #darkModeToggle:hover {
+    background: #555;
+}
